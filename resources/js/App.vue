@@ -4,17 +4,15 @@
         <Register v-if="page == 'Register'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken" />
         <Dashboard v-if="page == 'Dashboard'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
             :logout="logout" :user="user" :isAdmin="isAdmin" :storage="PUBLIC" :userInfo="userInfo" />
-        <RoomCreate v-if="page == 'RoomCreate'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
+        <course_create v-if="page == 'course_create'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
             :logout="logout" :user="user" :isAdmin="isAdmin" :storage="PUBLIC" :userInfo="userInfo" />
-        <RoomEdit v-if="page == 'RoomEdit'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
+        <course_edit v-if="page == 'course_edit'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
             :logout="logout" :user="user" :isAdmin="isAdmin" :storage="PUBLIC" :pageId="pageId" :userInfo="userInfo" />
-        <BookingCreate v-if="page == 'BookingCreate'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
+        <app_create v-if="page == 'app_create'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
             :logout="logout" :user="user" :isAdmin="isAdmin" :storage="PUBLIC" :userInfo="userInfo" />
-        <BookingRoom v-if="page == 'BookingRoom'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
-            :logout="logout" :user="user" :isAdmin="isAdmin" :storage="PUBLIC" :pageId="pageId" :userInfo="userInfo" />
-        <BookingMy v-if="page == 'BookingMy'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
+        <app_my v-if="page == 'app_my'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
             :logout="logout" :user="user" :isAdmin="isAdmin" :storage="PUBLIC" :userInfo="userInfo" />
-        <BookingAdmin v-if="page == 'BookingAdmin'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
+        <app_admin v-if="page == 'app_admin'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
             :logout="logout" :user="user" :isAdmin="isAdmin" :storage="PUBLIC" :userInfo="userInfo" />
     </div>
 </template>
@@ -23,12 +21,11 @@
 import Login from './pages/Login.vue';
 import Register from './pages/Register.vue';
 import Dashboard from './pages/Dashboard.vue';
-import RoomCreate from './pages/RoomCreate.vue';
-import RoomEdit from './pages/RoomEdit.vue';
-import BookingCreate from './pages/BookingCreate.vue';
-import BookingRoom from './pages/BookingRoom.vue';
-import BookingMy from './pages/BookingMy.vue';
-import BookingAdmin from './pages/BookingAdmin.vue';
+import course_create from './pages/course_create.vue';
+import course_edit from './pages/course_edit.vue';
+import app_create from './pages/app_create.vue';
+import app_my from './pages/app_my.vue';
+import app_admin from './pages/app_admin.vue';
 
 export default {
     name: 'App',
@@ -47,12 +44,11 @@ export default {
         Login,
         Register,
         Dashboard,
-        RoomCreate,
-        RoomEdit,
-        BookingCreate,
-        BookingRoom,
-        BookingMy,
-        BookingAdmin,
+        course_create,
+        course_edit,
+        app_create,
+        app_my,
+        app_admin,
     },
     mounted() {
         if (localStorage.getItem('token')) {

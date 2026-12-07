@@ -4,19 +4,15 @@
             :changePage="changePage" :userInfo="userInfo" />
         <div class="container">
             <div class="form-container">
-                <h2>Создание зала</h2>
-                <form @submit.prevent="createRoom">
-                    <label for="name">Название зала</label>
+                <h2>Создание курса</h2>
+                <form @submit.prevent="createCourse">
+                    <label for="name">Название курса</label>
                     <input type="text" name="name" id="name" placeholder="Введите название" v-model="name" />
                     <div class="error-message" v-if="errors.name">{{ errors.name.join('. ') }}</div>
 
                     <label for="description">Описание</label>
                     <textarea name="description" id="description" placeholder="Введите описание" v-model="description"></textarea>
                     <div class="error-message" v-if="errors.description">{{ errors.description.join('. ') }}</div>
-
-                    <label for="image">Изображение</label>
-                    <input type="file" name="image" id="image" ref="fileInput" />
-                    <div class="error-message" v-if="errors.image">{{ errors.image.join('. ') }}</div>
 
                     <button type="submit">Создать</button>
                 </form>
@@ -29,7 +25,7 @@
 <script>
 import HeaderComponent from '../components/HeaderComponent.vue';
 export default {
-    name: 'RoomCreate',
+    name: 'course_create',
     props: ['datasend', 'changePage', 'changeToken', 'user', 'isAdmin', 'storage', 'userInfo', 'logout'],
     data() {
         return {
@@ -40,14 +36,11 @@ export default {
     },
     components: { HeaderComponent },
     methods: {
-        createRoom() {
+        createCourse() {
             let formdata = new FormData();
             if (this.name) formdata.append('name', this.name);
             if (this.description) formdata.append('description', this.description);
-            if (this.$refs.fileInput && this.$refs.fileInput.files[0]) {
-                formdata.append('image', this.$refs.fileInput.files[0]);
-            }
-            this.datasend('room/store', 'POST', formdata)
+            this.datasend('course/store', 'POST', formdata)
                 .then((result) => {
                     console.log(result);
                     if (result.errors) {

@@ -4,23 +4,15 @@
             :changePage="changePage" :userInfo="userInfo" />
         <div class="container">
             <div class="form-container">
-                <h2>Редактирование зала</h2>
-                <form @submit.prevent="editRoom">
-                    <label for="name">Название зала</label>
+                <h2>Редактирование курса</h2>
+                <form @submit.prevent="editCourse">
+                    <label for="name">Название курса</label>
                     <input type="text" name="name" id="name" v-model="name" />
                     <div class="error-message" v-if="errors.name">{{ errors.name.join('. ') }}</div>
 
                     <label for="description">Описание</label>
                     <textarea name="description" id="description" v-model="description"></textarea>
                     <div class="error-message" v-if="errors.description">{{ errors.description.join('. ') }}</div>
-
-                    <div v-if="room && room.image" class="current-image">
-                        <img :src="storage + room.image" :alt="room.name" />
-                    </div>
-
-                    <label for="image">Новое изображение</label>
-                    <input type="file" name="image" id="image" ref="fileInput" />
-                    <div class="error-message" v-if="errors.image">{{ errors.image.join('. ') }}</div>
 
                     <button type="submit">Сохранить</button>
                 </form>
@@ -33,11 +25,11 @@
 <script>
 import HeaderComponent from '../components/HeaderComponent.vue';
 export default {
-    name: 'RoomEdit',
+    name: 'course_edit',
     props: ['datasend', 'changePage', 'changeToken', 'user', 'isAdmin', 'storage', 'pageId', 'userInfo', 'logout'],
     data() {
         return {
-            room: null,
+            course: null,
             name: null,
             description: null,
             errors: {},
@@ -45,25 +37,21 @@ export default {
     },
     components: { HeaderComponent },
     mounted() {
-        this.getRoom();
+        this.getCourse();
     },
     methods: {
-        getRoom() {
-            this.datasend('room/' + this.pageId).then((result) => {
-                this.room = result;
+        getCourse() {
+            this.datasend('course/' + this.pageId).then((result) => {
+                this.course = result;
                 this.name = result.name;
                 this.description = result.description;
             });
         },
-        editRoom() {
+        editCourse() {
             let formdata = new FormData();
             if (this.name) formdata.append('name', this.name);
             if (this.description) formdata.append('description', this.description);
-            if (this.room) formdata.append('old_image', this.room.image);
-            if (this.$refs.fileInput && this.$refs.fileInput.files[0]) {
-                formdata.append('image', this.$refs.fileInput.files[0]);
-            }
-            this.datasend('room/' + this.pageId, 'POST', formdata)
+            this.datasend('course/' + this.pageId, 'POST', formdata)
                 .then((result) => {
                     console.log(result);
                     if (result.errors) {

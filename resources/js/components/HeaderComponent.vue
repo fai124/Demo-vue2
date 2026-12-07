@@ -2,7 +2,7 @@
     <div class="header">
         <a href="" @click.prevent="changePage('Dashboard')">
             <img class="photo" src="/storage/imgbin-orange.jpg" alt="1" />
-            <h1>Конференции.РФ</h1>
+            <h1>Корочки.есть</h1>
         </a>
         <div>
             <template v-if="user">

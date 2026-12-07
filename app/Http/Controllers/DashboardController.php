@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Room;
+use App\Models\Course;
 
 class DashboardController extends Controller
 {
-    public function rooms()
+    public function courses()
     {
-        $rooms = Room::all();
+        $courses = Course::all();
 
-        return $rooms;
+        return $courses;
     }
 
     public function create()
@@ -18,7 +18,7 @@ class DashboardController extends Controller
         //
     }
 
-    public function edit(Room $room)
+    public function edit(Course $course)
     {
         //
     }

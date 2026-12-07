@@ -5,11 +5,11 @@
         <div class="container">
             <h2>Мои заявки</h2>
 
-            <table class="bookings-table" v-if="bookings.length > 0">
+            <table class="bookings-table" v-if="applications.length > 0">
                 <thead>
                     <tr>
                         <th>№</th>
-                        <th>Зал</th>
+                        <th>Курс</th>
                         <th>Дата</th>
                         <th>Оплата</th>
                         <th>Статус</th>
@@ -17,22 +17,22 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="(booking, index) in bookings" :key="booking.id">
+                    <tr v-for="(application, index) in applications" :key="application.id">
                         <td>{{ index + 1 }}</td>
-                        <td>{{ booking.room.name }}</td>
-                        <td>{{ formatDate(booking.date) }}</td>
-                        <td>{{ booking.payment == 'cash' ? 'Наличные' : 'СБП' }}</td>
-                        <td>{{ booking.status }}</td>
+                        <td>{{ application.course_name }}</td>
+                        <td>{{ formatDate(application.date) }}</td>
+                        <td>{{ application.payment == 'cash' ? 'Наличные' : 'Телефон' }}</td>
+                        <td>{{ application.status }}</td>
                         <td>
-                            <template v-if="booking.status == 'completed'">
-                                <template v-if="!booking.comment">
-                                    <form @submit.prevent="review(booking)" class="review-form">
+                            <template v-if="application.status == 'completed'">
+                                <template v-if="!application.comment">
+                                    <form @submit.prevent="review(application)" class="review-form">
                                         <input type="text" v-model="reviewText" placeholder="Оставьте отзыв" class="review-input" />
                                         <button type="submit" class="btn-small">Отправить</button>
                                     </form>
                                 </template>
                                 <template v-else>
-                                    {{ booking.comment }}
+                                    {{ application.comment }}
                                 </template>
                             </template>
                             <template v-else>-</template>
@@ -53,31 +53,31 @@
 <script>
 import HeaderComponent from '../components/HeaderComponent.vue';
 export default {
-    name: 'BookingMy',
+    name: 'app_my',
     props: ['datasend', 'changePage', 'changeToken', 'user', 'isAdmin', 'storage', 'userInfo', 'logout'],
     data() {
         return {
-            bookings: [],
+            applications: [],
             reviewText: '',
         };
     },
     components: { HeaderComponent },
     mounted() {
-        this.getBookings();
+        this.getApplications();
     },
     methods: {
-        getBookings() {
-            this.datasend('booking/my').then((result) => {
-                this.bookings = result;
+        getApplications() {
+            this.datasend('application/my').then((result) => {
+                this.applications = result;
             });
         },
-        review(booking) {
+        review(application) {
             let formdata = new FormData();
             if (this.reviewText) formdata.append('comment', this.reviewText);
-            this.datasend('booking/' + booking.id + '/review', 'POST', formdata)
+            this.datasend('application/' + application.id + '/review', 'POST', formdata)
                 .then(() => {
                     this.reviewText = '';
-                    this.getBookings();
+                    this.getApplications();
                 });
         },
 

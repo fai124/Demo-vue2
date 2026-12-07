@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class RoomRequest extends FormRequest
+class StatusRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -21,17 +21,8 @@ class RoomRequest extends FormRequest
      */
     public function rules(): array
     {
-        $rules = [
-            'name' => 'required',
-            'description' => 'required',
+        return [
+            'status' => 'required|in:new,studying,completed',
         ];
-
-        if ($this->isMethod('post') && $this->route('room')) {
-            $rules['image'] = 'nullable|image';
-        } else {
-            $rules['image'] = 'required|image';
-        }
-
-        return $rules;
     }
 }

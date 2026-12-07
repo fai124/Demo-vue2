@@ -1,8 +1,8 @@
 <?php
 
-use App\Http\Controllers\BookingController;
+use App\Http\Controllers\AppController;
+use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\RoomController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -14,22 +14,22 @@ Route::get('/user', function (Request $request) {
 Route::post('/register', [UserController::class, 'register']);
 Route::post('/login', [UserController::class, 'login']);
 
-Route::get('/rooms', [DashboardController::class, 'rooms']);
+Route::get('/courses', [DashboardController::class, 'courses']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [UserController::class, 'logout']);
 
     Route::get('/dashboard', [DashboardController::class, 'index']);
 
-    Route::get('/room/{room}', [RoomController::class, 'room_edit']);
-    Route::post('/room/store', [RoomController::class, 'room_addform']);
-    Route::post('/room/{room}', [RoomController::class, 'room_editform']);
-    Route::delete('/room/{room}', [RoomController::class, 'room_delete']);
+    Route::get('/course/{course}', [CourseController::class, 'course_edit']);
+    Route::post('/course/store', [CourseController::class, 'course_addform']);
+    Route::post('/course/{course}', [CourseController::class, 'course_editform']);
+    Route::delete('/course/{course}', [CourseController::class, 'course_delete']);
 
-    Route::get('/booking/my', [BookingController::class, 'booking_list']);
-    Route::get('/booking/admin', [BookingController::class, 'booking_admin']);
-    Route::get('/booking/room/{id}', [BookingController::class, 'booking_room']);
-    Route::post('/booking/store', [BookingController::class, 'booking_addform']);
-    Route::post('/booking/{booking}/status', [BookingController::class, 'booking_update_status']);
-    Route::post('/booking/{booking}/review', [BookingController::class, 'booking_review']);
+    Route::get('/application/my', [AppController::class, 'application_list']);
+    Route::get('/application/admin', [AppController::class, 'application_admin']);
+    Route::get('/application/room/{id}', [AppController::class, 'application_room']);
+    Route::post('/application/store', [AppController::class, 'application_addform']);
+    Route::post('/application/{application}/status', [AppController::class, 'application_update_status']);
+    Route::post('/application/{application}/review', [AppController::class, 'application_review']);
 });
