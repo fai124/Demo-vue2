@@ -32,7 +32,7 @@ class UserController extends Controller
             return ['token' => $user->createToken('api')->plainTextToken];
         }
 
-        return ['errors' => ['login' => ['Неверный логин или пароль']]];
+        return ['errors' => ['login' => ['неверный логин или пароль']]];
     }
 
     public function logout(Request $request)
