@@ -10,7 +10,7 @@ class CourseController extends Controller
     public function course_addform(CourseRequest $request)
     {
         $course = new Course;
-        $course->name = $request->name;
+        $course->course_name = $request->course_name;
         $course->description = $request->description;
         $course->save();
 
@@ -19,7 +19,7 @@ class CourseController extends Controller
 
     public function course_delete(Course $course)
     {
-        $course->name = 'зал удален';
+        $course->course_name = 'зал удален';
         $course->save();
 
         return ['message' => 'ok'];
@@ -32,7 +32,7 @@ class CourseController extends Controller
 
     public function course_editform(CourseRequest $request, Course $course)
     {
-        $course->name = $request->name;
+        $course->course_name = $request->course_name;
         $course->description = $request->description;
         $course->save();
 

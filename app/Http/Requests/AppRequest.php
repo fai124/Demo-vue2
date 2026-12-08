@@ -23,9 +23,8 @@ class AppRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'course_name' => 'required',
             'date' => 'required|date|after_or_equal:today',
-            'payment' => 'required|in:cash,phone',
+            'payment' => 'required|in:cash,sbp',
         ];
     }
 }

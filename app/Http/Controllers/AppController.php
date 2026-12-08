@@ -22,7 +22,6 @@ class AppController extends Controller
     {
         $application = new App;
         $application->user_id = Auth::id();
-        $application->course_name = $request->course_name;
         $application->date = $request->date;
         $application->payment = $request->payment;
         $application->status = 'new';

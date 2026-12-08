@@ -6,7 +6,7 @@ body {
 }
 
 .header {
-    background-color: #ff6b00;
+    background-color: #000000;
     color: white;
     padding: 15px 30px;
     display: flex;
@@ -228,4 +228,11 @@ body {
     object-fit: cover;
     border-radius: 8px;
     margin: 20px 0;
+}
+.photo {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
 }

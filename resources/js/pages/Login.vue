@@ -2,7 +2,7 @@
     <div class="auth-page">
         <div class="header">
             <a href="" @click.prevent="changePage('Dashboard')">
-                <img class="photo" src="/storage/imgbin-orange.jpg" alt="1" />
+                <img class="photo" src="/storage/image02.jpg" alt="1" />
                 <h1>Конференции.РФ</h1>
             </a>
         </div>
