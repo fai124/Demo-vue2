@@ -11,6 +11,7 @@ return new class extends Migration
         Schema::create('apps', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('course_id')->constrained()->onDelete('cascade');
             $table->date('date');
             $table->enum('payment', ['cash', 'sbp']);
             $table->enum('status', ['new', 'studying', 'completed'])->default('new');

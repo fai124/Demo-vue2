@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class App extends Model
 {
-    protected $fillable = ['user_id', 'course_name', 'date', 'payment', 'status', 'comment'];
+    protected $fillable = ['user_id', 'course_id', 'date', 'payment', 'status', 'comment'];
 
     protected $casts = [
         'date' => 'date',
@@ -15,5 +15,10 @@ class App extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function course()
+    {
+        return $this->belongsTo(Course::class);
     }
 }

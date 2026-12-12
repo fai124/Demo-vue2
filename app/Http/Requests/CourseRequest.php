@@ -23,7 +23,7 @@ class CourseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'course_name' => 'required',
+            'name' => 'required',
             'description' => 'required',
         ];
     }

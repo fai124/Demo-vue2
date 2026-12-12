@@ -6,9 +6,7 @@
             <div class="form-container">
                 <h2>Создание заявки</h2>
                 <form @submit.prevent="createApplication">
-                    <label for="course_name">Курс</label>
-                    <input type="text" name="course_name" id="course_name" placeholder="Введите название курса" v-model="course_name" />
-                    <div class="error-message" v-if="errors.course_name">{{ errors.course_name.join('. ') }}</div>
+                    <input type="hidden" name="course_id" :value="course_id" />
 
                     <label for="date">Дата</label>
                     <input type="date" name="date" id="date" v-model="date" />
@@ -33,10 +31,10 @@
 import HeaderComponent from '../components/HeaderComponent.vue';
 export default {
     name: 'app_create',
-    props: ['datasend', 'changePage', 'changeToken', 'user', 'isAdmin', 'storage', 'userInfo', 'logout'],
+    props: ['datasend', 'changePage', 'changeToken', 'user', 'isAdmin', 'storage', 'userInfo', 'logout', 'pageId'],
     data() {
         return {
-            course_name: null,
+            course_id: this.pageId,
             date: null,
             payment: 'cash',
             errors: {},
@@ -46,7 +44,7 @@ export default {
     methods: {
         createApplication() {
             let formdata = new FormData();
-            if (this.course_name) formdata.append('course_name', this.course_name);
+            if (this.course_id) formdata.append('course_id', this.course_id);
             if (this.date) formdata.append('date', this.date);
             if (this.payment) formdata.append('payment', this.payment);
             this.datasend('application/store', 'POST', formdata)

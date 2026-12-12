@@ -9,7 +9,7 @@
         <course_edit v-if="page == 'course_edit'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
             :logout="logout" :user="user" :isAdmin="isAdmin" :storage="PUBLIC" :pageId="pageId" :userInfo="userInfo" />
         <app_create v-if="page == 'app_create'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
-            :logout="logout" :user="user" :isAdmin="isAdmin" :storage="PUBLIC" :userInfo="userInfo" />
+            :logout="logout" :user="user" :isAdmin="isAdmin" :storage="PUBLIC" :userInfo="userInfo" :pageId="pageId" />
         <app_my v-if="page == 'app_my'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
             :logout="logout" :user="user" :isAdmin="isAdmin" :storage="PUBLIC" :userInfo="userInfo" />
         <app_admin v-if="page == 'app_admin'" :datasend="datasend" :changePage="changePage" :changeToken="changeToken"
