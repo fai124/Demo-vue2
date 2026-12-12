@@ -6,7 +6,16 @@
             <div class="form-container">
                 <h2>Создание заявки</h2>
                 <form @submit.prevent="createApplication">
+
                     <input type="hidden" name="course_id" :value="course_id" />
+
+                    <label for="course_id">Курс</label>
+                    <select name="course_id" id="course_id" v-model="course_id">
+                        <option value="">Выберите курс</option>
+                        <option v-for="course in courses" :key="course.id" :value="course.id">{{ course.name }}</option>
+                    </select>
+                    <div class="error-message" v-if="errors.course_id">{{ errors.course_id.join('. ') }}</div>
+
 
                     <label for="date">Дата</label>
                     <input type="date" name="date" id="date" v-model="date" />
@@ -35,13 +44,25 @@ export default {
     data() {
         return {
             course_id: this.pageId,
+            course_id: null,
             date: null,
             payment: 'cash',
+            courses: [],
             errors: {},
         };
     },
     components: { HeaderComponent },
+    mounted() {
+        this.getCourses();
+    },
     methods: {
+        getCourses() {
+            this.datasend('courses').then((result) => {
+                if (Array.isArray(result)) {
+                    this.courses = result.filter(c => c.name && !c.name.includes('удален'));
+                }
+            });
+        },
         createApplication() {
             let formdata = new FormData();
             if (this.course_id) formdata.append('course_id', this.course_id);
