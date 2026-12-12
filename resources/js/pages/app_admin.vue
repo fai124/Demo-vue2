@@ -38,7 +38,7 @@
 
                         <td>{{ application.user.login }}</td>
 
-                        <td>{{ application.course_name }}</td>
+                        <td>{{ application.course?.name }}</td>
 
                         <td>{{ formatDate(application.date) }}</td>
 

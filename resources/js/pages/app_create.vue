@@ -6,9 +6,12 @@
             <div class="form-container">
                 <h2>Создание заявки</h2>
                 <form @submit.prevent="createApplication">
-                    <label for="course_name">Курс</label>
-                    <input type="text" name="course_name" id="course_name" placeholder="Введите название курса" v-model="course_name" />
-                    <div class="error-message" v-if="errors.course_name">{{ errors.course_name.join('. ') }}</div>
+                    <label for="course_id">Курс</label>
+                    <select name="course_id" id="course_id" v-model="course_id">
+                        <option value="">Выберите курс</option>
+                        <option v-for="course in courses" :key="course.id" :value="course.id">{{ course.name }}</option>
+                    </select>
+                    <div class="error-message" v-if="errors.course_id">{{ errors.course_id.join('. ') }}</div>
 
                     <label for="date">Дата</label>
                     <input type="date" name="date" id="date" v-model="date" />
@@ -36,17 +39,28 @@ export default {
     props: ['datasend', 'changePage', 'changeToken', 'user', 'isAdmin', 'storage', 'userInfo', 'logout'],
     data() {
         return {
-            course_name: null,
+            course_id: null,
             date: null,
             payment: 'cash',
+            courses: [],
             errors: {},
         };
     },
     components: { HeaderComponent },
+    mounted() {
+        this.getCourses();
+    },
     methods: {
+        getCourses() {
+            this.datasend('courses').then((result) => {
+                if (Array.isArray(result)) {
+                    this.courses = result.filter(c => c.name && !c.name.includes('удален'));
+                }
+            });
+        },
         createApplication() {
             let formdata = new FormData();
-            if (this.course_name) formdata.append('course_name', this.course_name);
+            if (this.course_id) formdata.append('course_id', this.course_id);
             if (this.date) formdata.append('date', this.date);
             if (this.payment) formdata.append('payment', this.payment);
             this.datasend('application/store', 'POST', formdata)

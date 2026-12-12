@@ -22,6 +22,7 @@ class AppController extends Controller
     {
         $application = new App;
         $application->user_id = Auth::id();
+        $application->course_id = $request->course_id;
         $application->date = $request->date;
         $application->payment = $request->payment;
         $application->status = 'new';
@@ -32,7 +33,7 @@ class AppController extends Controller
 
     public function application_admin(Request $request)
     {
-        $applications = App::with('user')->orderBy('created_at', 'desc');
+        $applications = App::with(['user', 'course'])->orderBy('created_at', 'desc');
 
         if ($request->status) {
             $applications->where('status', $request->status);
@@ -54,7 +55,7 @@ class AppController extends Controller
 
     public function application_list()
     {
-        $applications = App::where('user_id', Auth::id())->with('user')->orderBy('created_at', 'desc')->get();
+        $applications = App::where('user_id', Auth::id())->with(['user', 'course'])->orderBy('created_at', 'desc')->get();
 
         return $applications;
     }
