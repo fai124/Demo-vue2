@@ -29,7 +29,6 @@ export default {
     props: ['datasend', 'changePage', 'changeToken', 'user', 'isAdmin', 'storage', 'pageId', 'userInfo', 'logout'],
     data() {
         return {
-            course: null,
             name: null,
             description: null,
             errors: {},
@@ -42,7 +41,6 @@ export default {
     methods: {
         getCourse() {
             this.datasend('course/' + this.pageId).then((result) => {
-                this.course = result;
                 this.name = result.name;
                 this.description = result.description;
             });

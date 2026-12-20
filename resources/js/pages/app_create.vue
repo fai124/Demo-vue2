@@ -7,15 +7,11 @@
                 <h2>Создание заявки</h2>
                 <form @submit.prevent="createApplication">
 
-                    <input type="hidden" name="course_id" :value="course_id" />
+                    <input type="hidden" name="course_id" :value="pageId" />
 
-                    <label for="course_id">Курс</label>
-                    <select name="course_id" id="course_id" v-model="course_id">
-                        <option value="">Выберите курс</option>
-                        <option v-for="course in courses" :key="course.id" :value="course.id">{{ course.name }}</option>
-                    </select>
-                    <div class="error-message" v-if="errors.course_id">{{ errors.course_id.join('. ') }}</div>
-
+                    <div class="selected-course">
+                        <span>Курс:</span> {{ selectedCourseName }}
+                    </div>
 
                     <label for="date">Дата</label>
                     <input type="date" name="date" id="date" v-model="date" />
@@ -24,7 +20,7 @@
                     <label for="payment">Способ оплаты</label>
                     <select name="payment" id="payment" v-model="payment">
                         <option value="cash">Наличные</option>
-                        <option value="phone">Телефон</option>
+                        <option value="sbp">СБП</option>
                     </select>
                     <div class="error-message" v-if="errors.payment">{{ errors.payment.join('. ') }}</div>
 
@@ -43,11 +39,10 @@ export default {
     props: ['datasend', 'changePage', 'changeToken', 'user', 'isAdmin', 'storage', 'userInfo', 'logout', 'pageId'],
     data() {
         return {
-            course_id: this.pageId,
-            course_id: null,
             date: null,
             payment: 'cash',
             courses: [],
+            selectedCourseName: '',
             errors: {},
         };
     },
@@ -60,12 +55,16 @@ export default {
             this.datasend('courses').then((result) => {
                 if (Array.isArray(result)) {
                     this.courses = result.filter(c => c.name && !c.name.includes('удален'));
+                    const course = this.courses.find(c => c.id == this.pageId);
+                    if (course) {
+                        this.selectedCourseName = course.name;
+                    }
                 }
             });
         },
         createApplication() {
             let formdata = new FormData();
-            if (this.course_id) formdata.append('course_id', this.course_id);
+            if (this.pageId) formdata.append('course_id', this.pageId);
             if (this.date) formdata.append('date', this.date);
             if (this.payment) formdata.append('payment', this.payment);
             this.datasend('application/store', 'POST', formdata)

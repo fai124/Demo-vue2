@@ -42,7 +42,7 @@
 
                         <td>{{ formatDate(application.date) }}</td>
 
-                        <td>{{ application.payment == 'cash' ? 'Наличные' : 'Телефон' }}</td>
+                        <td>{{ application.payment == 'cash' ? 'Наличные' : 'СБП' }}</td>
 
                         <td>
                             <form @submit.prevent="updateStatus(application)" class="status-form">

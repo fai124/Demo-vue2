@@ -19,7 +19,7 @@ class CourseController extends Controller
 
     public function course_delete(Course $course)
     {
-        $course->name = 'зал удален';
+        $course->name = 'курс удален';
         $course->save();
 
         return ['message' => 'ok'];

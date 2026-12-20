@@ -342,6 +342,21 @@ body {
     color: #555;
 }
 
+.form-page .form-container .selected-course {
+    margin-top: 15px;
+    margin-bottom: 5px;
+    padding: 10px 15px;
+    background: #f8f8f8;
+    border-radius: 4px;
+    color: #333;
+    font-weight: bold;
+}
+
+.form-page .form-container .selected-course span {
+    color: #555;
+    margin-right: 8px;
+}
+
 .form-page .form-container input[type="text"],
 .form-page .form-container input[type="password"],
 .form-page .form-container input[type="date"],

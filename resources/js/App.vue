@@ -58,17 +58,14 @@ export default {
     methods: {
         logout() {
             this.datasend('logout', 'POST')
-                .then((result) => {
-                    if (result) {
-                        localStorage.removeItem('token');
-                        this.changePage('Dashboard');
-                        this.user = false;
-                        this.isAdmin = false;
-                        this.userInfo = {};
-                        this.page = 'Dashboard';
-                        this.pageId = null;
-                        console.log(result);
-                    }
+                .then(() => {
+                    localStorage.removeItem('token');
+                    this.changePage('Dashboard');
+                    this.user = false;
+                    this.isAdmin = false;
+                    this.userInfo = {};
+                    this.page = 'Dashboard';
+                    this.pageId = null;
                 })
                 .catch((error) => {
                     console.error(error);
@@ -111,7 +108,6 @@ export default {
             let requestOptions = {
                 method: method,
                 headers: myHeaders,
-                redirect: 'follow',
             };
 
             if (method != 'GET') {

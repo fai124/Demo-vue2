@@ -21,7 +21,7 @@
                         <td>{{ index + 1 }}</td>
                         <td>{{ application.course?.name }}</td>
                         <td>{{ formatDate(application.date) }}</td>
-                        <td>{{ application.payment == 'cash' ? 'Наличные' : 'Телефон' }}</td>
+                        <td>{{ application.payment == 'cash' ? 'Наличные' : 'СБП' }}</td>
                         <td>{{ application.status }}</td>
                         <td>
                             <template v-if="application.status == 'completed'">

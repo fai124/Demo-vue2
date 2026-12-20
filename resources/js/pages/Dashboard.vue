@@ -43,7 +43,7 @@
                 <h3>Курсы</h3>
                 <div class="room-card" v-for="course in courses" :key="course.id">
                     <div class="room-info">
-                        <a href="" class="room-link" @click.prevent="changePage('course_show', course.id)">{{ course.name }}</a>
+                        <span class="room-link">{{ course.name }}</span>
                         <p>{{ course.description }}</p>
                         <div v-if="user && isAdmin">
                             <a href="" class="btn-booking" @click.prevent="changePage('course_edit', course.id)">Редактировать</a>

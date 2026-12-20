@@ -17,9 +17,9 @@ class AdminSeeder extends Seeder
             $admin->name = 'Администратор';
             $admin->login = 'Admin';
             $admin->password = Hash::make('KorokNET');
-            $admin->FIO = 'Администратор портала';
+            $admin->FIO = 'Администратор';
             $admin->number = '8(000)000-00-00';
-            $admin->email = 'admin@koroki.ru';
+            $admin->email = 'admin@admin';
             $admin->role = 'admin';
             $admin->save();
         }
